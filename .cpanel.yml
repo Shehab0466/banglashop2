@@ -1,0 +1,32 @@
+---
+# ---------------------------------------------------------------
+#  Bangla Shop :: cPanel Git™ Version Control ডিপ্লয় ফাইল
+#
+#  ব্যবহার করবেন যদি cPanel → Git Version Control দিয়ে সাইট
+#  আপডেট করতে চান। নিচের DEPLOYPATH-এ  cpaneluser  এর জায়গায়
+#  আপনার আসল cPanel ইউজারনেম বসান।
+#
+#  সাব-ফোল্ডারে সাইট থাকলে:  /home/cpaneluser/public_html/shop/
+#
+#  খেয়াল রাখুন: config/ ও uploads/ কপি করা হয় না — তাই আপডেট
+#  করলেও আপনার ডাটাবেজ কনফিগ ও আপলোড করা ছবি নিরাপদ থাকে।
+#  ফাইল আপডেট করার পর একবার  আপনার-ডোমেইন.com/update.php
+#  চালিয়ে নিন, তারপর ফাইলটি ডিলিট করে দিন।
+# ---------------------------------------------------------------
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/cpaneluser/public_html/
+    - /bin/mkdir -p $DEPLOYPATH/admin/inc $DEPLOYPATH/api $DEPLOYPATH/includes
+    - /bin/mkdir -p $DEPLOYPATH/lang $DEPLOYPATH/assets/css $DEPLOYPATH/assets/js
+    - /bin/mkdir -p $DEPLOYPATH/config $DEPLOYPATH/uploads
+    - /bin/cp -f *.php $DEPLOYPATH
+    - /bin/cp -f robots.txt README.txt $DEPLOYPATH
+    - /bin/cp -f .htaccess $DEPLOYPATH
+    - /bin/cp -f admin/*.php $DEPLOYPATH/admin/
+    - /bin/cp -f admin/inc/*.php $DEPLOYPATH/admin/inc/
+    - /bin/cp -f api/*.php $DEPLOYPATH/api/
+    - /bin/cp -f includes/*.php $DEPLOYPATH/includes/
+    - /bin/cp -f lang/*.php $DEPLOYPATH/lang/
+    - /bin/cp -f assets/css/*.css $DEPLOYPATH/assets/css/
+    - /bin/cp -f assets/js/*.js $DEPLOYPATH/assets/js/
+    - /bin/chmod -R 755 $DEPLOYPATH/uploads

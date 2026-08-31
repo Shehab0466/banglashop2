@@ -1,0 +1,52 @@
+# ---------- Bangla Shop :: Apache কনফিগ (cPanel/শেয়ার্ড হোস্টিং) ----------
+
+# ডিফল্ট পেজ
+DirectoryIndex index.php index.html
+
+# UTF-8
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# সুন্দর URL (অ্যাডমিন প্যানেল > সেটিংস > অ্যাডভান্সড থেকে চালু করুন)
+RewriteRule ^product/([^/]+)/?$   product.php?slug=$1 [L,QSA]
+RewriteRule ^category/([^/]+)/?$  category.php?slug=$1 [L,QSA]
+RewriteRule ^page/([^/]+)/?$      page.php?slug=$1 [L,QSA]
+RewriteRule ^lp/([^/]+)/?$        landing.php?slug=$1 [L,QSA]
+RewriteRule ^sitemap\.xml$        sitemap.php [L]
+
+# .php ছাড়া লিংকেও কাজ করবে
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.*)$ $1.php [L,QSA]
+</IfModule>
+
+# কনফিগ ফাইল সুরক্ষা
+<FilesMatch "^(config\.php|installed\.lock|\.env|.*\.sql|.*\.log)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ডিরেক্টরি লিস্টিং বন্ধ
+Options -Indexes
+
+# ব্রাউজার ক্যাশ
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png  "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType text/css   "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
+
+# GZIP কমপ্রেশন
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json
+</IfModule>

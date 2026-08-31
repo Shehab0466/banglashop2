@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /checkout.php
+Disallow: /cart.php
+Disallow: /order-success.php
+Disallow: /recover.php
+Disallow: /install.php
+
+Sitemap: /sitemap.php
